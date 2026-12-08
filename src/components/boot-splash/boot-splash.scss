@@ -1,0 +1,122 @@
+.gd-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    font-family: var(--brand-font-primary);
+    color: #fff;
+    background:
+        radial-gradient(60rem 40rem at 20% 10%, rgb(16 185 129 / 28%), transparent 60%),
+        radial-gradient(50rem 40rem at 85% 90%, rgb(132 204 22 / 18%), transparent 60%),
+        linear-gradient(160deg, #03140d 0%, #052a1a 55%, #03140d 100%);
+    transition: opacity 0.5s ease;
+
+    &--hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__card {
+        position: relative;
+        width: 100%;
+        max-width: 52rem;
+        padding: 3.2rem 3.6rem 2.4rem;
+        text-align: center;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 1.4rem;
+        background: linear-gradient(145deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 3%));
+        box-shadow: 0 2.4rem 6rem rgb(0 0 0 / 45%);
+        backdrop-filter: blur(1.4rem);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 2.2rem;
+            right: 2.6rem;
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgb(190 255 210 / 55%), transparent 70%);
+            filter: blur(0.6rem);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 3.6rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+    }
+
+    &__subtitle {
+        margin: 0.6rem 0 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    &__dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.8rem;
+        margin: 1.8rem 0 1.4rem;
+
+        span {
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            background: #fff;
+            animation: gd-splash-pulse 1.2s ease-in-out infinite;
+
+            &:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+        }
+    }
+
+    &__status {
+        margin: 0 0 2rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    &__bar {
+        height: 0.6rem;
+        overflow: hidden;
+        border-radius: 0.3rem;
+        background: rgb(255 255 255 / 25%);
+    }
+
+    &__bar-fill {
+        height: 100%;
+        border-radius: 0.3rem;
+        background: linear-gradient(90deg, #22c55e, #bef264);
+    }
+
+    &__meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.8rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+}
+
+@keyframes gd-splash-pulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}

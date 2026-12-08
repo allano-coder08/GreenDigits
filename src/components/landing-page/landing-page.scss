@@ -1,0 +1,381 @@
+$bg: #03100a;
+$accent: #bef264;
+$green: #22c55e;
+
+.gd-landing {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    overflow: hidden auto;
+    font-family: var(--brand-font-primary);
+    color: #fff;
+    background: radial-gradient(80rem 50rem at 50% 38%, #0b3b24 0%, $bg 70%);
+
+    // Animated green "flames"
+    &__flames {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+
+        span {
+            position: absolute;
+            bottom: -12rem;
+            width: 26rem;
+            height: 46rem;
+            border-radius: 50% 50% 40% 40%;
+            background: radial-gradient(ellipse at 50% 85%, rgb(190 242 100 / 75%), rgb(34 197 94 / 45%) 40%, transparent 70%);
+            filter: blur(2.2rem);
+            mix-blend-mode: screen;
+            transform-origin: 50% 100%;
+            animation: gd-flicker 3.4s ease-in-out infinite;
+
+            @for $i from 1 through 7 {
+                &:nth-child(#{$i}) {
+                    left: calc(#{($i - 1) * 15%} - 8rem);
+                    height: #{34 + (($i * 7) % 5) * 6}rem;
+                    animation-delay: #{$i * -0.55}s;
+                    animation-duration: #{2.8 + ($i % 3) * 0.7}s;
+                }
+            }
+        }
+    }
+
+    &__header,
+    &__ticker,
+    &__hero,
+    &__cards {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 2.4rem;
+        padding: 1.6rem 2.4rem;
+    }
+
+    &__brand {
+        line-height: 1.1;
+    }
+
+    &__logo {
+        padding-inline-start: 1rem;
+        border-inline-start: 0.3rem solid $accent;
+        font-size: 2.4rem;
+        font-weight: 800;
+
+        b {
+            color: $accent;
+        }
+    }
+
+    &__powered {
+        padding-inline-start: 1.3rem;
+        font-size: 1.1rem;
+        opacity: 0.8;
+
+        b {
+            color: $green;
+        }
+    }
+
+    &__domain {
+        font-size: 1.5rem;
+        opacity: 0.75;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 1rem;
+        margin-inline-start: auto;
+    }
+
+    &__ticker {
+        overflow: hidden;
+        padding: 0.8rem 0;
+        border-block: 1px solid rgb(255 255 255 / 8%);
+        background: rgb(0 0 0 / 25%);
+    }
+
+    &__ticker-track {
+        display: flex;
+        width: max-content;
+        gap: 3.2rem;
+        animation: gd-marquee 40s linear infinite;
+    }
+
+    &__ticker-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        white-space: nowrap;
+
+        i {
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 50%;
+            background: $green;
+            box-shadow: 0 0 0.8rem $green;
+        }
+    }
+
+    &__hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 7rem 2rem 6rem;
+        text-align: center;
+    }
+
+    &__badge {
+        padding: 0.8rem 1.8rem;
+        border: 1px solid $accent;
+        border-radius: 99rem;
+        background: rgb(0 0 0 / 35%);
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: $accent;
+    }
+
+    &__headline {
+        min-height: 1.2em;
+        margin: 3.2rem 0 1.6rem;
+        font-size: 6.4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #fff 45%, $accent);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &__cursor {
+        display: inline-block;
+        width: 0.4rem;
+        height: 0.9em;
+        margin-inline-start: 0.6rem;
+        vertical-align: -0.08em;
+        background: $accent;
+        animation: gd-blink 1s steps(1) infinite;
+    }
+
+    &__sub {
+        max-width: 62rem;
+        margin: 0 0 4.4rem;
+        font-size: 1.8rem;
+        font-weight: 600;
+        line-height: 1.5;
+        opacity: 0.92;
+    }
+
+    &__cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.6rem;
+    }
+
+    &__enter {
+        margin-top: 2.4rem;
+        border: 0;
+        background: none;
+        color: $accent;
+        font-size: 1.3rem;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+        gap: 1.6rem;
+        max-width: 96rem;
+        margin: 0 auto;
+        padding: 0 2rem 10rem;
+    }
+
+    &__card {
+        padding: 2.2rem;
+        border-radius: 1.6rem;
+        background: #fff;
+        color: #0f172a;
+        box-shadow: 0 1.6rem 4rem rgb(0 0 0 / 35%);
+
+        h3 {
+            margin: 1rem 0 0.4rem;
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin: 0;
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: #475569;
+        }
+    }
+
+    &__card-icon {
+        display: grid;
+        place-items: center;
+        width: 4.4rem;
+        height: 4.4rem;
+        border-radius: 1.2rem;
+        background: #dcfce7;
+        font-size: 2.2rem;
+    }
+
+    &__risk {
+        position: fixed;
+        bottom: 2rem;
+        inset-inline-start: 2rem;
+        z-index: 2;
+        padding: 1rem 1.8rem;
+        border: 0;
+        border-radius: 99rem;
+        background: $accent;
+        color: #052e16;
+        font-size: 1.4rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 40%);
+    }
+
+    &__modal {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: rgb(0 0 0 / 70%);
+    }
+
+    &__modal-box {
+        max-width: 46rem;
+        padding: 2.8rem;
+        border-radius: 1.6rem;
+        background: #fff;
+        color: #0f172a;
+
+        h2 {
+            margin: 0 0 1rem;
+            font-size: 2.2rem;
+        }
+
+        p {
+            margin: 0 0 2rem;
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+    }
+}
+
+.gd-btn {
+    padding: 1rem 2rem;
+    border: 1px solid transparent;
+    border-radius: 99rem;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-0.2rem);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &--ghost {
+        border-color: rgb(190 242 100 / 55%);
+        background: rgb(0 0 0 / 35%);
+        color: #fff;
+    }
+
+    &--accent {
+        background: $accent;
+        color: #052e16;
+        box-shadow: 0 0 2.4rem rgb(190 242 100 / 35%);
+    }
+
+    &--white {
+        background: #fff;
+        color: #052e16;
+    }
+
+    &--lg {
+        padding: 1.4rem 3rem;
+        font-size: 1.6rem;
+    }
+}
+
+@keyframes gd-flicker {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scaleY(0.9) translateX(0);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: scaleY(1.12) translateX(1.2rem);
+    }
+}
+
+@keyframes gd-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes gd-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .gd-landing {
+        &__header {
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.2rem 1.6rem;
+        }
+
+        &__domain {
+            display: none;
+        }
+
+        &__hero {
+            padding-top: 4rem;
+        }
+
+        &__headline {
+            font-size: 3.6rem;
+        }
+
+        &__sub {
+            font-size: 1.5rem;
+        }
+
+        &__badge {
+            font-size: 0.95rem;
+        }
+    }
+
+    .gd-btn--lg {
+        width: 100%;
+    }
+}

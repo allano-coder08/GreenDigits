@@ -6,6 +6,8 @@ import { Outlet } from 'react-router';
 import { api_base } from '@/external/bot-skeleton';
 import { useStore } from '@/hooks/useStore';
 import { useDevice } from '@deriv-com/ui';
+import LandingPage from '@/components/landing-page';
+import { useLandingGate } from '@/components/landing-page/use-landing-gate';
 import { crypto_currencies_display_order, fiat_currencies_display_order } from '../shared';
 import Footer from './footer';
 import AppHeader from './header';
@@ -14,6 +16,7 @@ import './layout.scss';
 
 const Layout = observer(() => {
     const { isDesktop } = useDevice();
+    const { show_landing, enterWorkspace } = useLandingGate();
     const store = useStore();
     const is_quick_strategy_active = store?.quick_strategy?.is_open;
     const isCallbackPage = window.location.pathname === '/callback';
@@ -141,6 +144,8 @@ const Layout = observer(() => {
             return () => clearTimeout(timer);
         }
     }, [isAuthenticating, isInitialAuthCheckComplete]);
+
+    if (show_landing && !isCallbackPage) return <LandingPage onEnter={enterWorkspace} />;
 
     return (
         <div
