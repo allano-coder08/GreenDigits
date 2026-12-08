@@ -77,7 +77,7 @@ $green: #22c55e;
         opacity: 0.8;
 
         b {
-            color: $green;
+            color: #ff444f;
         }
     }
 
@@ -118,8 +118,21 @@ $green: #22c55e;
             width: 0.8rem;
             height: 0.8rem;
             border-radius: 50%;
-            background: $green;
-            box-shadow: 0 0 0.8rem $green;
+            background: currentcolor;
+            box-shadow: 0 0 0.8rem currentcolor;
+        }
+
+        // Mixed colours: blue, red, green
+        &--c0 {
+            color: #60a5fa;
+        }
+
+        &--c1 {
+            color: #f87171;
+        }
+
+        &--c2 {
+            color: #4ade80;
         }
     }
 

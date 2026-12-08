@@ -85,7 +85,10 @@ const LandingPage = ({ onEnter }: TLandingPageProps) => {
             <div className='gd-landing__ticker' aria-hidden='true'>
                 <div className='gd-landing__ticker-track'>
                     {[...TICKER, ...TICKER].map((name, i) => (
-                        <span key={i} className='gd-landing__ticker-item'>
+                        <span
+                            key={i}
+                            className={`gd-landing__ticker-item gd-landing__ticker-item--c${(i % TICKER.length) % 3}`}
+                        >
                             <i /> {name}
                         </span>
                     ))}
