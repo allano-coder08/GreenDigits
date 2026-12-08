@@ -392,3 +392,31 @@ $green: #22c55e;
         width: 100%;
     }
 }
+
+/* "deriv" in red */
+.gd-landing__powered b {
+    color: #ff444f;
+}
+
+/* Ticker: mix of blue, red and green */
+.gd-landing__ticker-item i {
+    background: currentcolor;
+    box-shadow: 0 0 0.8rem currentcolor;
+}
+
+.gd-landing__ticker-item:nth-child(8n + 1),
+.gd-landing__ticker-item:nth-child(8n + 4),
+.gd-landing__ticker-item:nth-child(8n + 7) {
+    color: #60a5fa;
+}
+
+.gd-landing__ticker-item:nth-child(8n + 2),
+.gd-landing__ticker-item:nth-child(8n + 5),
+.gd-landing__ticker-item:nth-child(8n + 8) {
+    color: #f87171;
+}
+
+.gd-landing__ticker-item:nth-child(8n + 3),
+.gd-landing__ticker-item:nth-child(8n + 6) {
+    color: #4ade80;
+}
