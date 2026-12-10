@@ -5,8 +5,21 @@
     flex-direction: column;
     height: 100vh;
 
+    // Same navy look as the logged-out landing page. The colour variables are
+    // re-pointed inside the header so text/icons/dropdowns stay readable in light mode too.
     .deriv-header {
-        background: var(--general-main-1);
+        --general-main-1: #0c1526;
+        --general-main-2: #131c33;
+        --general-section-1: #131c33;
+        --general-section-2: #0c1526;
+        --general-section-5: #26304a;
+        --text-prominent: #fff;
+        --text-general: #e6ebf7;
+        --text-less-prominent: #9aa7c4;
+        --icon-dark-background: #fff;
+
+        background: #0c1526;
+        border-bottom: 1px solid rgb(255 255 255 / 9%);
         height: 5.6rem;
     }
 

@@ -4,13 +4,13 @@
 // from the App Builder via PREVIEW_BRANDING) → letter-badge fallback; app name from the
 // preview or the resolved deploy/build name.
 import { localize } from '@deriv-com/translations';
-import { LogoMark } from './LogoMark';
+import { BrandMark } from './BrandMark';
 import './app-logo.scss';
 
 export const AppLogo = () => {
     return (
         <a href='/' className='app-header__logo' aria-label={localize('Home')}>
-            <LogoMark height={32} />
+            <BrandMark />
         </a>
     );
 };
