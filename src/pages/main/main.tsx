@@ -11,7 +11,10 @@ import MobileWrapper from '@/components/shared_ui/mobile-wrapper';
 import Tabs from '@/components/shared_ui/tabs/tabs';
 import TradeTypeConfirmationModal from '@/components/trade-type-confirmation-modal';
 import TradingViewModal from '@/components/trading-view-chart/trading-view-modal';
-import { DBOT_TABS, TAB_IDS } from '@/constants/bot-contents';
+import AiPane from '@/components/ai-pane';
+import ComingSoon from '@/components/coming-soon';
+import { COMING_SOON, TComingSoonKey } from '@/components/coming-soon/config';
+import { DBOT_TABS, TAB_HASHES, TAB_IDS } from '@/constants/bot-contents';
 import { api_base, updateWorkspaceName } from '@/external/bot-skeleton';
 import { CONNECTION_STATUS } from '@/external/bot-skeleton/services/api/observables/connection-status-stream';
 import { isDbotRTL } from '@/external/bot-skeleton/utils/workspace';
@@ -47,6 +50,15 @@ import './main.scss';
 const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
 const Tutorial = lazy(() => import('../tutorials'));
 
+const SOON_TABS: { key: TComingSoonKey; id: string; is_new?: boolean }[] = [
+    { key: 'free_bots', id: 'id-free-bots' },
+    { key: 'premium_ai_bots', id: 'id-premium-ai-bots' },
+    { key: 'pulse_scanner', id: 'id-pulse-scanner' },
+    { key: 'tickpulse', id: 'id-tickpulse' },
+    { key: 'scan_trade', id: 'id-scan-trade', is_new: true },
+    { key: 'confluence_ai', id: 'id-confluence-ai' },
+];
+
 const AppWrapper = observer(() => {
     const { connectionStatus } = useApiBase();
     const { dashboard, load_modal, run_panel, quick_strategy, summary_card, blockly_store } = useStore();
@@ -78,7 +90,7 @@ const AppWrapper = observer(() => {
     const { clear } = summary_card;
     const { DASHBOARD, BOT_BUILDER } = DBOT_TABS;
     const init_render = React.useRef(true);
-    const hash = ['dashboard', 'bot_builder', 'chart', 'tutorial'];
+    const hash = TAB_HASHES;
     const { isDesktop } = useDevice();
     const location = useLocation();
     const navigate = useNavigate();
@@ -428,6 +440,34 @@ const AppWrapper = observer(() => {
                                     <ChartWrapper show_digits_stats={false} />
                                 </Suspense>
                             </div>
+                            {SOON_TABS.map(tab => (
+                                <div
+                                    key={tab.key}
+                                    id={tab.id}
+                                    label={
+                                        <>
+                                            <svg
+                                                className='gd-nav-icon'
+                                                viewBox='0 0 24 24'
+                                                width='24'
+                                                height='24'
+                                                fill='none'
+                                                stroke='currentColor'
+                                                strokeWidth='1.8'
+                                                strokeLinecap='round'
+                                                strokeLinejoin='round'
+                                                aria-hidden='true'
+                                            >
+                                                <path d={COMING_SOON[tab.key].icon} />
+                                            </svg>
+                                            <Localize i18n_default_text={COMING_SOON[tab.key].title} />
+                                            {tab.is_new && <span className='gd-nav-new'>NEW</span>}
+                                        </>
+                                    }
+                                >
+                                    <ComingSoon name={tab.key} onBack={() => handleTabChange(DBOT_TABS.DASHBOARD)} />
+                                </div>
+                            ))}
                             <div
                                 label={
                                     <>
@@ -466,6 +506,7 @@ const AppWrapper = observer(() => {
                 <TradingViewModal />
             </DesktopWrapper>
             <MobileWrapper>{!is_open && <RunPanel />}</MobileWrapper>
+            <AiPane onOpenMarket={() => handleTabChange(DBOT_TABS.DASHBOARD)} />
             <Dialog
                 cancel_button_text={cancel_button_text || localize('Cancel')}
                 className='dc-dialog__wrapper--fixed'

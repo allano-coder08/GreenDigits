@@ -6,6 +6,7 @@ import { useStore } from '@/hooks/useStore';
 import { localize } from '@deriv-com/translations';
 import { useDevice } from '@deriv-com/ui';
 import OnboardTourHandler from '../tutorials/dbot-tours/onboarding-tour';
+import HomeHero from '@/components/home/home-hero';
 import Announcements from './announcements';
 import Cards from './cards';
 import InfoPanel from './info-panel';
@@ -23,7 +24,8 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
     const { isDesktop, isTablet } = useDevice();
 
     return (
-        <React.Fragment>
+        <div className='gd-dash'>
+            <HomeHero handleTabChange={handleTabChange} />
             <div
                 className={classNames('tab__dashboard', {
                     'tab__dashboard--tour-active': active_tour,
@@ -73,7 +75,7 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
             </div>
             <InfoPanel />
             {active_tab === 0 && <OnboardTourHandler is_mobile={!isDesktop} />}
-        </React.Fragment>
+        </div>
     );
 });
 
