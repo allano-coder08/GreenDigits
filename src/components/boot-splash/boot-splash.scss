@@ -6,12 +6,10 @@
     align-items: center;
     justify-content: center;
     padding: 2rem;
+    overflow: hidden;
     font-family: var(--brand-font-primary);
     color: #fff;
-    background:
-        radial-gradient(60rem 40rem at 20% 10%, rgb(16 185 129 / 28%), transparent 60%),
-        radial-gradient(50rem 40rem at 85% 90%, rgb(132 204 22 / 18%), transparent 60%),
-        linear-gradient(160deg, #03140d 0%, #052a1a 55%, #03140d 100%);
+    background: #050a6e;
     transition: opacity 0.5s ease;
 
     &--hide {
@@ -19,104 +17,261 @@
         pointer-events: none;
     }
 
+    /* Blurred brand backdrop */
+    &__backdrop {
+        position: absolute;
+        inset: -4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 50%, #0a14a8 0%, #050a6e 55%, #030645 100%);
+        filter: blur(2.2rem) saturate(1.1);
+    }
+
+    &__backdrop-logo {
+        width: 60rem;
+        max-width: 90vw;
+        opacity: 0.55;
+    }
+
+    &__grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+        background-size: 8.4rem 8.4rem;
+    }
+
+    /* Floating cash + red dots */
+    &__floaters {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &__bill {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 7.4rem;
+        height: 4.4rem;
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: #facc15;
+        border: 1px solid rgb(134 239 172 / 45%);
+        border-radius: 0.8rem;
+        background: linear-gradient(145deg, #15803d, #14532d);
+        box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 35%);
+        transform: rotate(var(--rot, 0deg));
+        animation: gd-splash-float 8s ease-in-out infinite;
+    }
+
+    &__dot {
+        position: absolute;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 0 1rem #ef4444;
+    }
+
+    /* Glass card */
     &__card {
         position: relative;
         width: 100%;
-        max-width: 52rem;
-        padding: 3.2rem 3.6rem 2.4rem;
-        text-align: center;
-        border: 1px solid rgb(255 255 255 / 22%);
-        border-radius: 1.4rem;
-        background: linear-gradient(145deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 3%));
-        box-shadow: 0 2.4rem 6rem rgb(0 0 0 / 45%);
-        backdrop-filter: blur(1.4rem);
+        max-width: 63rem;
+        padding: 3.8rem 4.2rem 2.4rem;
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 3rem;
+        background: linear-gradient(160deg, rgb(15 30 45 / 92%), rgb(8 14 28 / 94%));
+        box-shadow: 0 3rem 8rem rgb(0 0 0 / 55%);
+        backdrop-filter: blur(1.6rem);
+    }
 
-        &::after {
-            content: '';
-            position: absolute;
-            top: 2.2rem;
-            right: 2.6rem;
-            width: 6rem;
-            height: 6rem;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgb(190 255 210 / 55%), transparent 70%);
-            filter: blur(0.6rem);
-        }
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.2rem;
+        margin-bottom: 2.6rem;
+    }
+
+    &__logo {
+        flex: none;
+        width: 9.2rem;
+        height: 9.2rem;
+        padding: 2.2rem;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 2.2rem;
+        background: linear-gradient(145deg, #1f2a37, #0b1220);
+        box-shadow: inset 0 0 2rem rgb(255 255 255 / 5%);
+    }
+
+    &__brand {
+        text-align: left;
     }
 
     &__title {
         margin: 0;
-        font-size: 3.6rem;
+        font-size: 2.8rem;
         font-weight: 800;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.1em;
+        background: linear-gradient(90deg, #7c3aed 0%, #3b82f6 55%, #22d3ee 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
     }
 
-    &__subtitle {
-        margin: 0.6rem 0 0;
+    &__tagline {
+        margin: 0.4rem 0 0;
         font-size: 1.3rem;
-        font-weight: 700;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9ca3af;
     }
 
-    &__dots {
-        display: flex;
-        justify-content: center;
-        gap: 0.8rem;
-        margin: 1.8rem 0 1.4rem;
+    &__chart {
+        height: 13.8rem;
+        margin-bottom: 2.6rem;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 1.8rem;
+        background:
+            linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px),
+            rgb(5 10 20 / 70%);
+        background-size: 4.2rem 4.2rem;
+    }
 
-        span {
-            width: 1.2rem;
-            height: 1.2rem;
-            border-radius: 50%;
-            background: #fff;
-            animation: gd-splash-pulse 1.2s ease-in-out infinite;
-
-            &:nth-child(2) {
-                animation-delay: 0.2s;
-            }
-
-            &:nth-child(3) {
-                animation-delay: 0.4s;
-            }
-        }
+    &__line {
+        fill: none;
+        stroke: url('#gd-splash-line');
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: gd-splash-draw 2.4s ease-out forwards;
     }
 
     &__status {
-        margin: 0 0 2rem;
-        font-size: 1.3rem;
-        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #e5e7eb;
+    }
+
+    &__spinner {
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 0.2rem solid rgb(255 255 255 / 18%);
+        border-top-color: #22c55e;
+        border-radius: 50%;
+        animation: gd-splash-spin 0.9s linear infinite;
+    }
+
+    &__step {
+        margin: 0.8rem 0 1.8rem;
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #22c55e;
     }
 
     &__bar {
-        height: 0.6rem;
+        height: 1.4rem;
         overflow: hidden;
-        border-radius: 0.3rem;
-        background: rgb(255 255 255 / 25%);
+        border-radius: 0.7rem;
+        background: rgb(255 255 255 / 12%);
     }
 
     &__bar-fill {
         height: 100%;
-        border-radius: 0.3rem;
-        background: linear-gradient(90deg, #22c55e, #bef264);
+        border-radius: 0.7rem;
+        background: linear-gradient(90deg, #16a34a, #22c55e, #bef264);
     }
 
-    &__meta {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 0.8rem;
-        font-size: 1.1rem;
-        font-weight: 700;
+    &__percent {
+        margin-top: 1rem;
+        text-align: right;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #e5e7eb;
+    }
+
+    &__copy {
+        margin: 1.4rem 0 0;
+        text-align: center;
+        font-size: 1.4rem;
+        color: #9ca3af;
     }
 }
 
-@keyframes gd-splash-pulse {
+@keyframes gd-splash-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gd-splash-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes gd-splash-float {
     0%,
     100% {
-        opacity: 0.35;
-        transform: scale(0.8);
+        translate: 0 0;
     }
 
     50% {
-        opacity: 1;
-        transform: scale(1.1);
+        translate: 0 1.4rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .gd-splash {
+        &__card {
+            padding: 2.4rem 2rem 1.8rem;
+            border-radius: 2.2rem;
+        }
+
+        &__logo {
+            width: 6.8rem;
+            height: 6.8rem;
+            padding: 1.6rem;
+        }
+
+        &__title {
+            font-size: 2.2rem;
+        }
+
+        &__tagline {
+            font-size: 1rem;
+        }
+
+        &__chart {
+            height: 10rem;
+        }
+
+        &__status {
+            font-size: 1.4rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gd-splash__bill,
+    .gd-splash__spinner,
+    .gd-splash__line {
+        animation: none;
+        stroke-dashoffset: 0;
     }
 }
