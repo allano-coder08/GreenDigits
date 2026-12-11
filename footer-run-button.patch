@@ -1,0 +1,75 @@
+diff --git a/src/components/layout/footer/footer.scss b/src/components/layout/footer/footer.scss
+--- a/src/components/layout/footer/footer.scss
++++ b/src/components/layout/footer/footer.scss
+@@ -16,6 +16,31 @@
+     background: var(--general-main-1);
+     z-index: 2;
+ 
++    // Run/Stop button pinned to the bottom-left of the footer bar
++    &__run {
++        position: absolute;
++        inset-inline-start: 1rem;
++        top: 50%;
++        transform: translateY(-50%);
++        display: flex;
++        align-items: center;
++
++        .animation__wrapper {
++            height: 2.8rem;
++        }
++
++        // Contract-stage progress box is hidden here; progress is still visible in the Run panel
++        .animation__container {
++            display: none;
++        }
++
++        .animation__run-button,
++        .animation__stop-button {
++            border-radius: 4px !important;
++            padding: 0 1.6rem;
++        }
++    }
++
+     &__icon {
+         padding: 0.8rem;
+ 
+diff --git a/src/components/layout/footer/index.tsx b/src/components/layout/footer/index.tsx
+--- a/src/components/layout/footer/index.tsx
++++ b/src/components/layout/footer/index.tsx
+@@ -4,6 +4,7 @@
+ import brandConfig from '@/../brand.config.json';
+ import { useApiBase } from '@/hooks/useApiBase';
+ import useModalManager from '@/hooks/useModalManager';
++import RunStrategy from '@/pages/dashboard/run-strategy';
+ import { getActiveTabUrl } from '@/utils/getActiveTabUrl';
+ // [AI]
+ import { OFFERED_LANGUAGES } from '@/utils/offered-languages';
+@@ -30,6 +31,9 @@
+     const openLanguageSettingModal = () => showModal('DesktopLanguagesModal');
+     return (
+         <footer className='app-footer'>
++            <div className='app-footer__run'>
++                <RunStrategy />
++            </div>
+             <FullScreen />
+             {isAuthorized && <LogoutFooter />}
+             {/* [AI] Conditionally render language settings based on brand config */}
+diff --git a/src/pages/main/main.tsx b/src/pages/main/main.tsx
+--- a/src/pages/main/main.tsx
++++ b/src/pages/main/main.tsx
+@@ -41,7 +41,6 @@
+ import RunPanel from '../../components/run-panel';
+ import ChartModal from '../chart/chart-modal';
+ import Dashboard from '../dashboard';
+-import RunStrategy from '../dashboard/run-strategy';
+ import './main.scss';
+ 
+ const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
+@@ -459,7 +458,6 @@
+             </div>
+             <DesktopWrapper>
+                 <div className='main__run-strategy-wrapper'>
+-                    <RunStrategy />
+                     <RunPanel />
+                 </div>
+                 <ChartModal />

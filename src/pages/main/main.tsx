@@ -49,9 +49,9 @@ import './main.scss';
 const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
 const Tutorial = lazy(() => import('../tutorials'));
 const FreeBots = lazy(() => import('../free-bots'));
+const Analysis = lazy(() => import('../analysis'));
 
 const SOON_TABS: { key: TComingSoonKey; id: string; is_new?: boolean }[] = [
-    { key: 'free_bots', id: 'id-free-bots' },
     { key: 'premium_ai_bots', id: 'id-premium-ai-bots' },
     { key: 'pulse_scanner', id: 'id-pulse-scanner' },
     { key: 'tickpulse', id: 'id-tickpulse' },
@@ -420,6 +420,29 @@ const AppWrapper = observer(() => {
                             <div
                                 label={
                                     <>
+                                        <LabelPairedChartLineCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Charts' />
+                                    </>
+                                }
+                                id={
+                                    is_chart_modal_visible || is_trading_view_modal_visible
+                                        ? 'id-charts--disabled'
+                                        : 'id-charts'
+                                }
+                            >
+                                <Suspense
+                                    fallback={<ChunkLoader message={localize('Please wait, loading chart...')} />}
+                                >
+                                    <ChartWrapper show_digits_stats={false} />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
                                         <svg
                                             viewBox='0 0 24 24'
                                             height='24px'
@@ -450,24 +473,29 @@ const AppWrapper = observer(() => {
                             <div
                                 label={
                                     <>
-                                        <LabelPairedChartLineCaptionRegularIcon
+                                        <svg
+                                            viewBox='0 0 24 24'
                                             height='24px'
                                             width='24px'
-                                            fill='var(--text-general)'
-                                        />
-                                        <Localize i18n_default_text='Charts' />
+                                            fill='none'
+                                            stroke='var(--text-general)'
+                                            strokeWidth='1.8'
+                                            strokeLinecap='round'
+                                            strokeLinejoin='round'
+                                        >
+                                            <path d='M3 3v18h18' />
+                                            <path d='M7 14l3-3 3 2 5-6' />
+                                            <path d='M18 7h-3m3 0v3' />
+                                        </svg>
+                                        <Localize i18n_default_text='Analysis Tool' />
                                     </>
                                 }
-                                id={
-                                    is_chart_modal_visible || is_trading_view_modal_visible
-                                        ? 'id-charts--disabled'
-                                        : 'id-charts'
-                                }
+                                id='id-analysis'
                             >
                                 <Suspense
-                                    fallback={<ChunkLoader message={localize('Please wait, loading chart...')} />}
+                                    fallback={<ChunkLoader message={localize('Please wait, loading analysis tool...')} />}
                                 >
-                                    <ChartWrapper show_digits_stats={false} />
+                                    <Analysis />
                                 </Suspense>
                             </div>
                             {SOON_TABS.map(tab => (

@@ -129,7 +129,7 @@ const stopDemo = () => {
 };
 
 // ---------------------------------------------------------------- live feed
-const wsUrl = () => {
+export const wsUrl = () => {
     const env = process.env.NEXT_PUBLIC_DERIV_ENV;
     const base =
         env && String(env).toLowerCase().includes('stag')

@@ -86,11 +86,11 @@ const HomeHero = observer(({ handleTabChange }: TProps) => {
             tab: DBOT_TABS.CHART,
         },
         {
-            value: 6,
-            label: 'Tools coming soon',
-            hint: 'See what is next',
-            icon: 'M12 3v3m-6 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Zm3 4v1m6-1v1',
-            tab: DBOT_TABS.FREE_BOTS,
+            value: 'AI',
+            label: 'Analysis Tool',
+            hint: 'Analyse the markets',
+            icon: 'M3 3v18h18M7 14l3-3 3 2 5-6M18 7h-3m3 0v3',
+            tab: DBOT_TABS.ANALYSIS,
         },
         {
             value: '24/7',

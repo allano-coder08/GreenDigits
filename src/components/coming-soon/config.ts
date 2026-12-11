@@ -1,12 +1,6 @@
-export type TComingSoonKey = 'free_bots' | 'premium_ai_bots' | 'pulse_scanner' | 'tickpulse' | 'scan_trade' | 'confluence_ai';
+export type TComingSoonKey = 'premium_ai_bots' | 'pulse_scanner' | 'tickpulse' | 'scan_trade' | 'confluence_ai';
 
 export const COMING_SOON: Record<TComingSoonKey, { title: string; text: string; points: string[]; icon: string }> = {
-    free_bots: {
-        title: 'Free Bots',
-        text: 'A library of ready-to-run Deriv bots you can load into the Bot Builder with one click.',
-        points: ['One-click load into Bot Builder', 'Ready-made strategies for popular markets', 'Edit and make them your own'],
-        icon: 'M12 3v3m-6 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Zm3 4v1m6-1v1M4 14H2m20 0h-2',
-    },
     premium_ai_bots: {
         title: 'Premium AI Bots',
         text: 'Advanced bots with smarter entries and built-in risk controls.',
