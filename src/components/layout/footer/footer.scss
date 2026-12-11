@@ -16,6 +16,31 @@
     background: var(--general-main-1);
     z-index: 2;
 
+    // Run/Stop button pinned to the bottom-left of the footer bar
+    &__run {
+        position: absolute;
+        inset-inline-start: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+
+        .animation__wrapper {
+            height: 2.8rem;
+        }
+
+        // Contract-stage progress box is hidden here; progress is still visible in the Run panel
+        .animation__container {
+            display: none;
+        }
+
+        .animation__run-button,
+        .animation__stop-button {
+            border-radius: 4px !important;
+            padding: 0 1.6rem;
+        }
+    }
+
     &__icon {
         padding: 0.8rem;
 
