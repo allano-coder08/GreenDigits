@@ -861,3 +861,18 @@
         overflow: hidden;
     }
 }
+
+/* ===== RUN BUTTON AT BOTTOM (start) ===== */
+// Desktop only. Only the Run button moves; the Run panel (Summary / Transactions /
+// Journal) stays where it was. No transform is put on the wrapper, because that would
+// break the fixed-position Run panel.
+@include desktop-screen {
+    .main__run-strategy-wrapper .toolbar__section {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        z-index: 3; // above the footer bar (z-index 2)
+        transform: translateX(-50%);
+    }
+}
+/* ===== RUN BUTTON AT BOTTOM (end) ===== */

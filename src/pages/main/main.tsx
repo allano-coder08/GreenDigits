@@ -49,6 +49,7 @@ import './main.scss';
 
 const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
 const Tutorial = lazy(() => import('../tutorials'));
+const FreeBots = lazy(() => import('../free-bots'));
 
 const SOON_TABS: { key: TComingSoonKey; id: string; is_new?: boolean }[] = [
     { key: 'free_bots', id: 'id-free-bots' },
@@ -417,6 +418,36 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-bot-builder'
                             />
+                            <div
+                                label={
+                                    <>
+                                        <svg
+                                            viewBox='0 0 24 24'
+                                            height='24px'
+                                            width='24px'
+                                            fill='none'
+                                            stroke='var(--text-general)'
+                                            strokeWidth='1.8'
+                                            strokeLinecap='round'
+                                            strokeLinejoin='round'
+                                        >
+                                            <rect x='5' y='8' width='14' height='11' rx='3' />
+                                            <circle cx='9.5' cy='13.5' r='1' />
+                                            <circle cx='14.5' cy='13.5' r='1' />
+                                            <path d='M12 4v4M3 13v3M21 13v3' />
+                                            <circle cx='12' cy='3.2' r='1' />
+                                        </svg>
+                                        <Localize i18n_default_text='Free Bots' />
+                                    </>
+                                }
+                                id='id-free-bots'
+                            >
+                                <Suspense
+                                    fallback={<ChunkLoader message={localize('Please wait, loading free bots...')} />}
+                                >
+                                    <FreeBots />
+                                </Suspense>
+                            </div>
                             <div
                                 label={
                                     <>

@@ -1,0 +1,197 @@
+.free-bots {
+    width: 100%;
+    height: var(--tab-content-height);
+    padding: 0 0 2.4rem;
+    overflow-y: auto;
+
+    // ---------- "Free Bots | Bots Store" switch ----------
+    &__switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+        margin-bottom: 1.6rem;
+
+        button {
+            padding: 0.8rem 1.6rem;
+            border: 1px solid var(--general-section-2, #d6dadb);
+            border-radius: 0.4rem;
+            background: #fff;
+            font-family: inherit;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #1f2937;
+            cursor: pointer;
+
+            &.is-active {
+                border-color: #16167a;
+                background: #16167a;
+                color: #fff;
+            }
+        }
+    }
+
+    &__error {
+        margin-bottom: 1.6rem;
+        padding: 1.2rem 1.6rem;
+        border-radius: 0.8rem;
+        background: #fdecec;
+        border: 1px solid #f5b5b5;
+        font-size: 1.4rem;
+        color: #9b1c1c;
+    }
+
+    // ---------- Cards ----------
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(32rem, 1fr));
+        gap: 2.4rem;
+        padding: 0.4rem;
+    }
+
+    &__card {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+        min-height: 31rem;
+        padding: 2rem;
+        border: 1px solid #f6e3b4;
+        border-top: 3px solid #f5a30a;
+        border-radius: 1.6rem;
+        background: linear-gradient(180deg, #fffaf0 0%, #fff4dc 100%);
+        box-shadow: 0 0.4rem 1.6rem rgb(245 163 10 / 12%);
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+
+        &:hover {
+            transform: translateY(-0.3rem);
+            box-shadow: 0 0.8rem 2.4rem rgb(245 163 10 / 24%);
+        }
+    }
+
+    &__card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.2rem;
+    }
+
+    &__pin {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 4.6rem;
+        height: 4.6rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        background: #fff;
+        color: #16167a;
+    }
+
+    &__titles {
+        flex: 1;
+        min-width: 0;
+
+        h3 {
+            margin: 0.2rem 0 0;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1f2937;
+        }
+    }
+
+    &__label {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: #b7791f;
+    }
+
+    &__badge {
+        flex: none;
+        padding: 0.5rem 1.4rem;
+        border-radius: 99rem;
+        background: linear-gradient(180deg, #fde047, #f5a30a);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: #6b3f00;
+    }
+
+    &__desc {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.5;
+        color: #4b5563;
+    }
+
+    &__star {
+        flex: none;
+        margin-top: 0.1rem;
+        color: #f5b50a;
+    }
+
+    &__load {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        padding: 0 1.2rem 0 2rem;
+        height: 5.6rem;
+        border: 0;
+        border-radius: 1.2rem;
+        background: linear-gradient(90deg, #fbb800, #f59e0b);
+        font-family: inherit;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #2b1700;
+        cursor: pointer;
+        box-shadow: 0 0.4rem 1.2rem rgb(245 158 11 / 35%);
+
+        &:hover:not(:disabled) {
+            filter: brightness(1.05);
+        }
+
+        &:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+    }
+
+    &__load-icon {
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 0.9rem;
+        background: #fff;
+        color: #2b1700;
+    }
+
+    &__empty {
+        grid-column: 1 / -1;
+        padding: 4rem 1rem;
+        text-align: center;
+        font-size: 1.5rem;
+        color: var(--text-less-prominent, #6b7280);
+    }
+}
+
+@media (max-width: 767px) {
+    .free-bots {
+        height: var(--tab-content-height-mobile);
+
+        &__switch button {
+            font-size: 1.6rem;
+        }
+
+        &__grid {
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+        }
+    }
+}
