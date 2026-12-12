@@ -1,4 +1,5 @@
 import market_destroyer from './bots/market-destroyer.xml';
+import even_odd_recovery from './bots/even-odd-recovery.xml';
 
 export type TFreeBot = {
     /** unique, no spaces */
@@ -27,6 +28,14 @@ export const FREE_BOTS: TFreeBot[] = [
         label: 'FREE BOT',
         badge: 'FREE',
         xml: market_destroyer,
+    },
+    {
+        id: 'even-odd-recovery',
+        name: 'Even Odd Recovery',
+        description: 'Digits Even/Odd bot for Volatility 100 (1s): waits for 2 same digits in a row, trades the opposite, doubles the stake after a loss, and stops on a win.',
+        label: 'FREE BOT',
+        badge: 'FREE',
+        xml: even_odd_recovery,
     },
 ];
 
