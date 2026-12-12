@@ -4,6 +4,7 @@
 import brandConfig from '@/../brand.config.json';
 import { useApiBase } from '@/hooks/useApiBase';
 import useModalManager from '@/hooks/useModalManager';
+import { useStore } from '@/hooks/useStore';
 import RunStrategy from '@/pages/dashboard/run-strategy';
 import { getActiveTabUrl } from '@/utils/getActiveTabUrl';
 // [AI]
@@ -23,6 +24,7 @@ const Footer = () => {
     const { currentLang = 'EN', localize, switchLanguage } = useTranslations();
     const { hideModal, isModalOpenFor, showModal } = useModalManager();
     const { isAuthorized } = useApiBase();
+    const store = useStore();
 
     // Get footer configuration from brand.config.json
     const enableLanguageSettings = brandConfig.platform.footer?.enable_language_settings ?? true;
@@ -32,7 +34,7 @@ const Footer = () => {
     return (
         <footer className='app-footer'>
             <div className='app-footer__run'>
-                <RunStrategy />
+                {store && <RunStrategy />}
             </div>
             <FullScreen />
             {isAuthorized && <LogoutFooter />}
