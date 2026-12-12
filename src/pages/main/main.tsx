@@ -50,6 +50,7 @@ const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
 const Tutorial = lazy(() => import('../tutorials'));
 const FreeBots = lazy(() => import('../free-bots'));
 const Analysis = lazy(() => import('../analysis'));
+const RiskCalculator = lazy(() => import('../risk-calculator'));
 
 const SOON_TABS: { key: TComingSoonKey; id: string; is_new?: boolean }[] = [
     { key: 'premium_ai_bots', id: 'id-premium-ai-bots' },
@@ -496,6 +497,33 @@ const AppWrapper = observer(() => {
                                     fallback={<ChunkLoader message={localize('Please wait, loading analysis tool...')} />}
                                 >
                                     <Analysis />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <svg
+                                            viewBox='0 0 24 24'
+                                            height='24px'
+                                            width='24px'
+                                            fill='none'
+                                            stroke='var(--text-general)'
+                                            strokeWidth='1.8'
+                                            strokeLinecap='round'
+                                            strokeLinejoin='round'
+                                        >
+                                            <rect x='5' y='3' width='14' height='18' rx='2' />
+                                            <path d='M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01' />
+                                        </svg>
+                                        <Localize i18n_default_text='Risk Calculator' />
+                                    </>
+                                }
+                                id='id-risk-calculator'
+                            >
+                                <Suspense
+                                    fallback={<ChunkLoader message={localize('Please wait, loading risk calculator...')} />}
+                                >
+                                    <RiskCalculator />
                                 </Suspense>
                             </div>
                             {SOON_TABS.map(tab => (
