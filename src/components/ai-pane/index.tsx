@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { formatPrice, scanMarkets, setFocus, TSignal, useMarketFeed } from '@/components/market-feed';
+import { useEffect, useRef, useState } from 'react';
+import ScannerPanel from './scanner-panel';
 import './ai-pane.scss';
 
 const POS_KEY = 'gd_ai_pane_pos';
@@ -20,88 +20,8 @@ const loadPos = (): TPos | null => {
     }
 };
 
-const Panel = ({ onClose, onOpenMarket }: { onClose: () => void; onOpenMarket: () => void }) => {
-    const { series, status } = useMarketFeed();
-    const latest = useRef(series);
-    latest.current = series;
-    const [results, setResults] = useState<TSignal[]>([]);
-    const [scanning, setScanning] = useState(false);
-    const [scanned_at, setScannedAt] = useState<Date | null>(null);
-
-    const scan = useCallback(() => {
-        setScanning(true);
-        setTimeout(() => {
-            setResults(scanMarkets(latest.current));
-            setScannedAt(new Date());
-            setScanning(false);
-        }, 1200);
-    }, []);
-
-    useEffect(() => {
-        scan();
-        const id = setInterval(scan, 30_000);
-        return () => clearInterval(id);
-    }, [scan]);
-
-    return (
-        <>
-            <div className='gd-ai__head'>
-                <div>
-                    <strong>AI Market Scanner</strong>
-                    <span className={`gd-ai__status ${status === 'live' ? 'is-live' : 'is-demo'}`}>
-                        {status === 'live' ? 'Live ticks' : 'Demo data'}
-                    </span>
-                </div>
-                <button className='gd-ai__close' onClick={onClose} aria-label='Close'>
-                    ×
-                </button>
-            </div>
-
-            <div className='gd-ai__bar'>
-                <button className='gd-ai__scan' onClick={scan} disabled={scanning}>
-                    {scanning ? 'Scanning markets...' : 'Scan markets'}
-                </button>
-                <span>{scanned_at ? `Last scan ${scanned_at.toLocaleTimeString()}` : ''}</span>
-            </div>
-
-            <ul className='gd-ai__list'>
-                {scanning && !results.length && <li className='gd-ai__empty'>Reading recent ticks...</li>}
-                {!scanning && !results.length && <li className='gd-ai__empty'>Collecting ticks. Try again in a few seconds.</li>}
-                {results.map(r => (
-                    <li key={r.symbol}>
-                        <button
-                            onClick={() => {
-                                setFocus(r.symbol);
-                                onOpenMarket();
-                                onClose();
-                            }}
-                        >
-                            <span className='gd-ai__name'>
-                                {r.name}
-                                <small>
-                                    {formatPrice(r.price)} · RSI {r.rsi} · {r.change >= 0 ? '+' : ''}
-                                    {r.change.toFixed(2)}%
-                                </small>
-                            </span>
-                            <span className={`gd-ai__bias gd-ai__bias--${r.bias.toLowerCase()}`}>{r.bias}</span>
-                            <span className='gd-ai__meter'>
-                                <i className={`gd-ai__bias--${r.bias.toLowerCase()}`} style={{ width: `${Math.max(6, r.strength)}%` }} />
-                            </span>
-                        </button>
-                    </li>
-                ))}
-            </ul>
-
-            <p className='gd-ai__note'>
-                Momentum scan of recent ticks (EMA trend + RSI). It shows what the market is doing now, not what it will do. Not
-                financial advice.
-            </p>
-        </>
-    );
-};
-
 /** Draggable floating AI button that opens a market scanner. Position is remembered. */
-const AiPane = ({ onOpenMarket }: TProps) => {
+const AiPane = (_props: TProps) => {
     const [open, setOpen] = useState(false);
     const [pos, setPos] = useState<TPos | null>(loadPos);
     const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight });
@@ -143,6 +63,9 @@ const AiPane = ({ onOpenMarket }: TProps) => {
         }
     };
 
+    const APP_ID = '35b1nhzmyu9vNqWWvvKEx'; // Deriv app ID from the developer portal
+    const account = { type: 'demo' as const, balance: '0.00', currency: 'USD' }; // TODO: read from your account store
+
     const is_mobile = vp.w <= 768;
     const panel_style: React.CSSProperties = is_mobile
         ? {}
@@ -157,8 +80,8 @@ const AiPane = ({ onOpenMarket }: TProps) => {
     return (
         <>
             {open && (
-                <section className={`gd-ai__panel ${is_mobile ? 'is-sheet' : ''}`} style={panel_style} role='dialog' aria-label='AI market scanner'>
-                    <Panel onClose={() => setOpen(false)} onOpenMarket={onOpenMarket} />
+                <section className={`gd-ai__panel is-light ${is_mobile ? 'is-sheet' : ''}`} style={panel_style} role='dialog' aria-label='AI market scanner'>
+                    <ScannerPanel onClose={() => setOpen(false)} appId={APP_ID} account={account} />
                 </section>
             )}
             <button
@@ -179,3 +102,4 @@ const AiPane = ({ onOpenMarket }: TProps) => {
 };
 
 export default AiPane;
+
