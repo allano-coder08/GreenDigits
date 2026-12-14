@@ -1,4 +1,4 @@
-import { TPick } from './digit-stats';
+﻿import { TPick } from './digit-stats';
 import { TSettings } from './risk';
 
 export type TBotConfig = {
@@ -12,25 +12,24 @@ export type TBotConfig = {
     stopLossCount: number;
 };
 
+const MAP: Record<string, TBotConfig['contractType']> = {
+
+    Over: 'DIGITOVER',
+    Under: 'DIGITUNDER',
+    Even: 'DIGITEVEN',
+    Odd: 'DIGITODD',
+    Matches: 'DIGITMATCH',
+    Differs: 'DIGITDIFF',
+};
+
 export const buildConfig = (pick: TPick, s: TSettings): TBotConfig => {
     const [word, num] = pick.contract.split(' ');
-
-    const barrier = num !== undefined ? Number(num) : undefined;
-    const map: Record<string, TBotConfig['contractType']> = {
-        Over: 'DIGITOVER',
-        Under: 'DIGITUNDER',
-        Even: 'DIGITEVEN',
-        Odd: 'DIGITODD',
-        Matches: 'DIGITMATCH',
-        Differs: 'DIGITDIFF',
-    };
-    const recoveryBarrier = pick.recovery ? Number(pick.recovery.split(' ')[1]) : undefined;
-
+    const [recWord, recNum] = pick.recovery ? pick.recovery.split(' ') : [];
     return {
         symbol: pick.symbol,
-        contractType: map[word],
-        barrier,
-        recovery: recoveryBarrier !== undefined ? { contractType: 'DIGITUNDER', barrier: recoveryBarrier } : undefined,
+        contractType: MAP[word],
+        barrier: num !== undefined ? Number(num) : undefined,
+        recovery: recWord ? { contractType: MAP[recWord] as 'DIGITOVER' | 'DIGITUNDER', barrier: Number(recNum) } : undefined,
 
         stake: s.stake,
         martingale: s.mult,

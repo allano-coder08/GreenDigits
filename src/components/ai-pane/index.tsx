@@ -80,7 +80,7 @@ const AiPane = (_props: TProps) => {
     return (
         <>
             {open && (
-                <section className={`gd-ai__panel is-light ${is_mobile ? 'is-sheet' : ''}`} style={panel_style} role='dialog' aria-label='AI market scanner'>
+                <section className={`gd-ai__panel is-ai ${is_mobile ? 'is-sheet' : ''}`} style={panel_style} role='dialog' aria-label='AI market scanner'>
                     <ScannerPanel onClose={() => setOpen(false)} appId={APP_ID} account={account} />
                 </section>
             )}

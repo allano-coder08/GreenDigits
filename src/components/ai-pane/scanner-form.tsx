@@ -1,10 +1,10 @@
-import { TSettings, validate, worstCase } from './risk';
+﻿import { TSettings, validate, worstCase } from './risk';
 
 export type TAccount = { type: 'demo' | 'real'; balance: string; currency: string };
 
 type TProps = {
     settings: TSettings;
-    account: TAccount;
+    account?: TAccount;
     onChange: (s: TSettings) => void;
     onScan: () => void;
     onCancel: () => void;
@@ -14,30 +14,17 @@ type TProps = {
 };
 
 const TYPES: { id: TSettings['type']; label: string }[] = [
-
     { id: 'matches_differs', label: 'Matches / Differs' },
     { id: 'even_odd', label: 'Even / Odd' },
     { id: 'over_under', label: 'Over / Under' },
-    { id: 'rise_fall', label: 'Rise / Fall' },
 ];
 
-const ScannerForm = ({ settings, account, onChange, onScan, onCancel, scanning, progress, error }: TProps) => {
+const ScannerForm = ({ settings, onChange, onScan, onCancel, scanning, progress, error }: TProps) => {
     const problem = validate(settings);
     const set = (k: keyof TSettings, v: string) => onChange({ ...settings, [k]: Number(v) });
 
     return (
         <div className='gd-scan'>
-            <div className='gd-scan__account'>
-                <span>Trading account</span>
-                <div>
-                    <b className={`gd-scan__tag gd-scan__tag--${account.type}`}>{account.type.toUpperCase()}</b>
-
-                    <strong>
-                        {account.currency} {account.balance}
-                    </strong>
-                </div>
-            </div>
-
             <label className='gd-scan__label'>Trade type</label>
             <div className='gd-scan__types'>
                 {TYPES.map(t => (
@@ -48,7 +35,6 @@ const ScannerForm = ({ settings, account, onChange, onScan, onCancel, scanning, 
                         disabled={scanning}
                     >
                         {t.label}
-
                     </button>
                 ))}
             </div>
@@ -65,7 +51,6 @@ const ScannerForm = ({ settings, account, onChange, onScan, onCancel, scanning, 
                 <label>
                     Take Profit ($)
                     <input type='number' min='0.1' step='0.1' value={settings.tp} onChange={e => set('tp', e.target.value)} />
-
                 </label>
                 <label>
                     Stop Loss (no. of losses, max 8)
@@ -82,7 +67,6 @@ const ScannerForm = ({ settings, account, onChange, onScan, onCancel, scanning, 
             {(problem || error) && <p className='gd-scan__error'>{problem || error}</p>}
 
             <div className='gd-scan__multi'>
-
                 <strong>Multi-Market Scan</strong>
                 <span>{scanning ? `Reading ticks... ${progress}%` : 'Scanning all 10 volatility markets'}</span>
                 {scanning && (
@@ -99,7 +83,6 @@ const ScannerForm = ({ settings, account, onChange, onScan, onCancel, scanning, 
                 <button className='gd-scan__btn gd-scan__btn--primary' onClick={onScan} disabled={scanning || !!problem}>
                     {scanning ? 'Scanning...' : 'Scan Markets'}
                 </button>
-
             </div>
         </div>
     );

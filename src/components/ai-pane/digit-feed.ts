@@ -18,7 +18,7 @@ export type TDigits = Record<string, number[]>;
 
 export function fetchDigits(appId: string, onProgress?: (done: number, total: number) => void): Promise<TDigits> {
     return new Promise((resolve, reject) => {
-        const ws = new WebSocket(`wss://ws.derivws.com/websockets/v3?app_id=${appId}`);
+        const ws = new WebSocket('wss://api.derivws.com/trading/v1/options/ws/public');
         const out: TDigits = {};
         let done = 0;
 

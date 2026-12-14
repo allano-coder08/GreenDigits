@@ -1,3 +1,4 @@
+import './components/tickpulse/mount';
 import { configure } from 'mobx';
 import ReactDOM from 'react-dom/client';
 import { AuthWrapper } from './app/AuthWrapper';

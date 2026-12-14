@@ -15,8 +15,8 @@ export const COMING_SOON: Record<TComingSoonKey, { title: string; text: string; 
     },
     tickpulse: {
         title: 'TickPulse',
-        text: 'A tick-by-tick momentum view built for fast synthetic indices.',
-        points: ['Live tick heartbeat', 'Digit and direction streaks', 'Works with 1-second indices'],
+        text: 'Scans every volatility market, locks the strongest entry for your trade type, and manages recovery for you.',
+        points: ['Live tick scan across all volatility markets', 'Smart recovery picked by payout and martingale coverage', 'Stop-loss cap on every stake'],
         icon: 'M3 12h4l2-6 4 12 2-6h6',
     },
     scan_trade: {
