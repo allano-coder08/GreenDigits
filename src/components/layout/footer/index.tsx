@@ -5,7 +5,7 @@ import brandConfig from '@/../brand.config.json';
 import { useApiBase } from '@/hooks/useApiBase';
 import useModalManager from '@/hooks/useModalManager';
 import { useStore } from '@/hooks/useStore';
-import RunStrategy from '@/pages/dashboard/run-strategy';
+import FooterRun from './footer-run';
 import { getActiveTabUrl } from '@/utils/getActiveTabUrl';
 // [AI]
 import { OFFERED_LANGUAGES } from '@/utils/offered-languages';
@@ -33,9 +33,7 @@ const Footer = () => {
     const openLanguageSettingModal = () => showModal('DesktopLanguagesModal');
     return (
         <footer className='app-footer'>
-            <div className='app-footer__run'>
-                {store && <RunStrategy />}
-            </div>
+            {store && <FooterRun />}
             <FullScreen />
             {isAuthorized && <LogoutFooter />}
             {/* [AI] Conditionally render language settings based on brand config */}

@@ -1,0 +1,124 @@
+// Run button + Execution box, centred in the footer bar.
+.gd-run {
+    // Pinned to the screen, not to the footer, so it is always dead centre on the bar.
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: stretch;
+    height: 3.6rem;
+    transform: translateX(-50%);
+
+    &__button {
+        display: flex;
+        height: 3.6rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        .animation__wrapper {
+            display: flex;
+            height: 3.6rem;
+        }
+
+        // Progress box is hidden here; progress is still visible in the Run panel.
+        .animation__container {
+            display: none;
+        }
+
+        .animation__run-button,
+        .animation__stop-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            height: 3.6rem;
+            min-width: 11.5rem;
+            padding: 0 2.4rem;
+            border: 0 !important;
+            border-radius: 0.4rem 0 0 0.4rem !important;
+            color: #fff !important;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .animation__run-button {
+            background: #0b2a7c !important;
+        }
+
+        .animation__stop-button {
+            background: #c8103f !important;
+        }
+    }
+
+    &__exec {
+        display: flex;
+        align-items: center;
+        gap: 3.2rem;
+        min-width: 24rem;
+        height: 3.6rem;
+        padding: 0 1.6rem 0 1.6rem;
+        border-radius: 0 0.4rem 0.4rem 0;
+        background: #eaf7f1;
+        color: #12203a;
+
+        &.is-fast {
+            background: #e6f7ee;
+        }
+    }
+
+    &__exec-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+
+        small {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #7b8aa3;
+        }
+
+        strong {
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+    }
+
+    &__switch {
+        position: relative;
+        flex: none;
+        width: 5rem;
+        height: 2.6rem;
+        margin-inline-start: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 99rem;
+        background: #c9d1de;
+        cursor: pointer;
+        transition: background 0.15s;
+
+        i {
+            position: absolute;
+            top: 0.3rem;
+            inset-inline-start: 0.3rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.15s;
+        }
+    }
+
+    &__exec.is-fast &__switch {
+        background: #19b9a6;
+
+        i {
+            transform: translateX(2.4rem);
+        }
+    }
+
+    @media (max-width: 768px) {
+        display: none; // the existing mobile layout keeps its own Run button
+    }
+}
