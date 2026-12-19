@@ -1,0 +1,64 @@
+.gdt {
+    --line: rgb(128 140 180 / 28%);
+    --soft: rgb(128 140 180 / 12%);
+    --accent: #00c3ff;
+    --good: #22c55e;
+    --bad: #ef4444;
+
+    max-width: 112rem;
+    margin: 0 auto;
+    padding: 2.4rem 1.6rem 6rem;
+    color: var(--text-general, #eaf0ff);
+
+    h2 { margin: 0 0 0.4rem; font-size: 2.6rem; }
+    &__head p, &__muted { margin: 0.4rem 0; font-size: 1.3rem; opacity: 0.75; }
+    &__sub { margin: 1.6rem 0 0.8rem; font-size: 1.6rem; }
+    &__err { color: var(--bad); font-size: 1.3rem; }
+    &__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.6rem 0; }
+    &__field { display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.3rem; }
+    &__scroll { overflow-x: auto; }
+
+    select, input[type='number'] {
+        height: 3.6rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 0.8rem;
+        background: var(--soft); color: inherit; font-size: 1.4rem;
+    }
+    &__btn {
+        height: 3.6rem; padding: 0 1.8rem; border: 0; border-radius: 0.8rem; cursor: pointer;
+        background: var(--accent); color: #04121c; font-weight: 700; font-size: 1.4rem;
+        &:disabled { opacity: 0.6; cursor: wait; }
+        &--ghost { margin-top: 1.6rem; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+    }
+    &__seg {
+        display: inline-flex; border: 1px solid var(--line); border-radius: 0.8rem; overflow: hidden;
+        button { height: 3.6rem; padding: 0 1.4rem; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 1.3rem; }
+        .is-on { background: var(--accent); color: #04121c; font-weight: 700; }
+    }
+    &__table {
+        width: 100%; border-collapse: collapse; font-size: 1.3rem;
+        th, td { padding: 0.9rem 1rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+        th { font-size: 1.1rem; text-transform: uppercase; opacity: 0.7; }
+        .is-hit { background: rgb(34 197 94 / 12%); }
+    }
+    &__pass { color: var(--good); font-weight: 700; }
+    &__fail { color: var(--bad); }
+    &__meter { display: inline-block; width: 8rem; height: 0.7rem; margin-right: 0.6rem; border-radius: 1rem; background: var(--soft); vertical-align: middle; overflow: hidden;
+        b { display: block; height: 100%; background: var(--accent); } }
+    &__digits {
+        display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.6rem; height: 18rem; align-items: end;
+        div { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 1.2rem; }
+        b { display: block; min-height: 0.3rem; border-radius: 0.4rem 0.4rem 0 0; background: var(--accent); opacity: 0.6; }
+        .is-max b { opacity: 1; background: var(--good); }
+        small { opacity: 0.7; }
+    }
+    &__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1.6rem 0;
+        div { padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--soft); }
+        span { display: block; font-size: 1.2rem; opacity: 0.7; } strong { font-size: 2rem; } }
+    &__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; span { min-width: 3rem; padding: 0.5rem; text-align: center; border-radius: 0.6rem; background: var(--soft); font-weight: 700; } }
+    &__legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+    &__leg { display: flex; align-items: center; gap: 0.8rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; input { width: 7rem; } }
+    &__acct { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 2rem; font-size: 1.3rem; background: var(--soft);
+        &.real { background: rgb(239 68 68 / 18%); } &.demo { background: rgb(34 197 94 / 18%); } }
+    &__risk { margin-top: 3rem; padding: 1.2rem 1.6rem; border-left: 0.4rem solid #f5a524; border-radius: 0.6rem; background: rgb(245 165 36 / 10%); font-size: 1.2rem; }
+}
+
+.gdt-embed .gd-ai__panel { position: static !important; width: 100% !important; max-width: 46rem; animation: none !important; transform: none !important; }

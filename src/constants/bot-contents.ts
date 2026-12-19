@@ -23,7 +23,8 @@ export const DBOT_TABS: TDashboardTabIndex = Object.freeze({
     TICKPULSE: 8,
     SCAN_TRADE: 9,
     CONFLUENCE_AI: 10,
-    TUTORIAL: 11,
+    HEDGING: 11,
+    TUTORIAL: 12,
 });
 
 export const MAX_STRATEGIES = 10;
@@ -40,6 +41,7 @@ export const TAB_IDS = [
     'id-tickpulse',
     'id-scan-trade',
     'id-confluence-ai',
+    'id-hedging',
     'id-tutorials',
 ];
 
@@ -56,6 +58,7 @@ export const TAB_HASHES = [
     'tickpulse',
     'scan_trade',
     'confluence_ai',
+    'hedging',
     'tutorial',
 ];
 

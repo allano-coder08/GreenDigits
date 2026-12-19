@@ -1,0 +1,42 @@
+.gdh {
+    max-width: 104rem; margin: 0 auto; padding: 2.4rem 1.6rem 6rem; color: #f2f5ff;
+
+    &__card { padding: 3.2rem 3.6rem 3.4rem; border: 1px solid #1c2740; border-radius: 1.8rem; background: #0e1627; }
+
+    &__head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 2.4rem; margin-bottom: 2.8rem; border-bottom: 1px solid #1c2740;
+        h2 { display: flex; align-items: center; gap: 1.2rem; margin: 0; font-size: 3.2rem; font-weight: 800; color: #fff; svg { color: #d9b24c; } } }
+    &__price { text-align: right;
+        small { display: block; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.12rem; color: #7f8cab; }
+        b { font-size: 3rem; font-weight: 800; color: #1e2a45; } }
+
+    &__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3rem;
+        label { display: flex; flex-direction: column; gap: 1.2rem; font-size: 1.7rem; font-weight: 700; color: #c9d3ea; }
+        select, .gdh__static { width: 100%; height: 6.2rem; padding: 0 2rem; border: 1px solid #27334e; border-radius: 1.2rem; background: #0a111f; color: #fff; font-size: 1.8rem; font-weight: 700; }
+        select { appearance: none; cursor: pointer; }
+        .gdh__static { display: flex; align-items: center; } }
+
+    &__stake { display: flex; align-items: center; height: 6.2rem; padding-right: 0.8rem; border: 1px solid #27334e; border-radius: 1.2rem; background: #0a111f;
+        &:focus-within { border-color: #eef2ff; }
+        input { flex: 1; min-width: 0; height: 100%; padding: 0 2rem; border: 0; outline: 0; background: transparent; color: #fff; font-size: 1.8rem; font-weight: 700; appearance: textfield;
+            &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { appearance: none; } } }
+    &__step { display: flex; overflow: hidden; border-radius: 0.9rem; background: #f4f7ff;
+        button { width: 5.4rem; height: 4.6rem; border: 0; background: transparent; color: #3b4a6b; font-size: 2.4rem; line-height: 1; cursor: pointer;
+            & + button { border-left: 1px solid #dde4f3; } } }
+
+    &__legs { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2.6rem 0; }
+    &__leg { display: flex; flex-direction: column; gap: 0.7rem; padding: 2.2rem 2.4rem; border: 1px solid; border-radius: 1.4rem; background: #0a111f;
+        h3 { margin: 0; font-size: 2.2rem; font-weight: 500; color: #fff; }
+        small { margin-top: 0.4rem; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12rem; color: #7f8cab; }
+        strong { font-size: 3.4rem; font-weight: 800; }
+        span { font-size: 1.5rem; color: #62708f; }
+        &.up { border-color: #176447; strong { color: #0f9d68; } }
+        &.down { border-color: #6d2640; strong { color: #e11d48; } } }
+
+    &__go { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; height: 6.8rem; border: 0; border-radius: 1.4rem; cursor: pointer;
+        font-size: 2rem; font-weight: 800; color: #1c1506; background: linear-gradient(90deg, #f0d88e, #c9a23c);
+        &:disabled { opacity: 0.6; cursor: not-allowed; } }
+
+    &__note { margin: 1.6rem 0 0; font-size: 1.4rem; color: #9aa7c4;
+        &--err { color: #f87171; } .win { color: #4ade80; } .lose { color: #f87171; } }
+}
+@media (width <= 700px) { .gdh__grid, .gdh__legs { grid-template-columns: 1fr; } .gdh__card { padding: 2rem; } }

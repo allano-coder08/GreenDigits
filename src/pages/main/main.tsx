@@ -12,7 +12,8 @@ import Tabs from '@/components/shared_ui/tabs/tabs';
 import TradeTypeConfirmationModal from '@/components/trade-type-confirmation-modal';
 import TradingViewModal from '@/components/trading-view-chart/trading-view-modal';
 import AiPane from '@/components/ai-pane';
-import ComingSoon from '@/components/coming-soon';
+import ToolPage from '../tools';
+import { useStrategyLoader } from '../tools/strategy-loader';
 import { COMING_SOON, TComingSoonKey } from '@/components/coming-soon/config';
 import { DBOT_TABS, TAB_HASHES, TAB_IDS } from '@/constants/bot-contents';
 import { api_base, updateWorkspaceName } from '@/external/bot-skeleton';
@@ -58,11 +59,13 @@ const SOON_TABS: { key: TComingSoonKey; id: string; is_new?: boolean }[] = [
     { key: 'tickpulse', id: 'id-tickpulse' },
     { key: 'scan_trade', id: 'id-scan-trade', is_new: true },
     { key: 'confluence_ai', id: 'id-confluence-ai' },
+    { key: 'hedging', id: 'id-hedging', is_new: true },
 ];
 
 const AppWrapper = observer(() => {
     const { connectionStatus } = useApiBase();
     const { dashboard, load_modal, run_panel, quick_strategy, summary_card, blockly_store } = useStore();
+    useStrategyLoader();
     const { is_loading } = blockly_store;
     const {
         active_tab,
@@ -551,7 +554,7 @@ const AppWrapper = observer(() => {
                                         </>
                                     }
                                 >
-                                    <ComingSoon name={tab.key} onBack={() => handleTabChange(DBOT_TABS.DASHBOARD)} />
+                                    <ToolPage name={tab.key} />
                                 </div>
                             ))}
                             <div
